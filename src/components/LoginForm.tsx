@@ -21,6 +21,7 @@ export function LoginForm({
     className,
     ...props
 }: React.HTMLAttributes<HTMLDivElement>) {
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
     const navigate = useNavigate();
     const form = useForm();
     const { login } = useAuth();
@@ -51,7 +52,8 @@ export function LoginForm({
             login(result);
 
             // ✅ Redirect after login
-            // navigate("/dashboard");
+            toast.success("Login Successfull")
+            navigate("/admin");
 
         } catch (err: any) {
             console.error(err);
@@ -131,7 +133,7 @@ export function LoginForm({
             </div>
             <div className="text-center text-sm">
                 Don&apos;t have an account?{" "}
-                <Link to="/register" replace className="underline underline-offset-4">
+                <Link to="" replace className="underline underline-offset-4">
                     Register
                 </Link>
             </div>
